@@ -15,7 +15,6 @@ return new class extends Migration
 
             $table->uuid('id')->primary();
 
-            // Owner (for multi-tenancy)
             $table->nullableUuidMorphs('owner');
 
             $table->string('name');
@@ -24,12 +23,10 @@ return new class extends Migration
             // Spending limit (in cents, null = unlimited)
             $table->unsignedBigInteger('spending_limit')->nullable();
 
-            // Status
             $table->boolean('is_active')->default(true);
             $table->boolean('requires_approval')->default(true);
             $table->timestampTz('deactivated_at')->nullable();
 
-            // Settings
             $table->{$jsonColumnType}('settings')->nullable();
             $table->{$jsonColumnType}('metadata')->nullable();
 

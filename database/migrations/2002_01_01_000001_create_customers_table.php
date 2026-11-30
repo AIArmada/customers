@@ -15,28 +15,22 @@ return new class extends Migration
 
             $table->uuid('id')->primary();
 
-            // Owner (for multi-tenancy)
             $table->nullableUuidMorphs('owner');
 
-            // Link to User model
             $table->foreignUuid('user_id')->nullable();
 
             // Loose link to the shared persons identity (see LinkCustomerToPerson)
             $table->uuid('person_id')->nullable();
 
-            // Basic info
             $table->string('first_name');
             $table->string('last_name');
             $table->string('company')->nullable();
 
-            // Status
             $table->string('status')->default('active');
 
-            // Preferences
             $table->boolean('accepts_marketing')->default(false);
             $table->boolean('is_guest')->default(false);
 
-            // Lifecycle
             $table->timestampTz('registered_at')->nullable();
             $table->timestampTz('activated_at')->nullable();
             $table->timestampTz('deactivated_at')->nullable();
@@ -45,12 +39,10 @@ return new class extends Migration
             $table->timestampTz('marketing_consented_at')->nullable();
             $table->timestampTz('marketing_revoked_at')->nullable();
 
-            // Metadata
             $table->{$jsonColumnType}('metadata')->nullable();
 
             $table->timestampsTz();
 
-            // Indexes
             $table->index('person_id', 'customers_person_id_index');
             $table->index(['status', 'accepts_marketing']);
             $table->index('is_guest');

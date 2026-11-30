@@ -90,7 +90,10 @@ final readonly class ManageCustomerNote
         return $locked;
     }
 
-    /** @param array<string, mixed> $attributes @return array<string, mixed> */
+    /**
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
     private function attributes(array $attributes): array
     {
         $data = array_intersect_key($attributes, array_flip(['content', 'is_internal', 'is_pinned', 'metadata']));

@@ -157,6 +157,7 @@ class Customer extends Model implements Auditable, HasMedia
         return mb_strtolower(mb_trim((string) $email));
     }
 
+    /** @param ContactMethodData|array<array-key, mixed> $data */
     public function addContactMethod(ContactMethodData | array $data): ContactMethod
     {
         if (static::ownerScopeConfig()->enabled) {

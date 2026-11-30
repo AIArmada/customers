@@ -35,7 +35,7 @@ class SegmentFactory extends Factory
     }
 
     /**
-     * Automatic segment.
+     * @param  array<array<string, mixed>>  $conditions
      */
     public function automatic(array $conditions = []): static
     {

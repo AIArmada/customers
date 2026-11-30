@@ -150,7 +150,7 @@ final readonly class CustomersPaymentSubjectDriver implements PaymentSubjectDriv
             'state' => $this->cleanString($payload['state'] ?? null) ?? $defaultAddress?->state,
             'postcode' => $this->cleanString($payload['postcode'] ?? null) ?? $defaultAddress?->postcode,
             'country_code' => $this->cleanString($payload['country_code'] ?? $payload['country'] ?? null)
-                ?? $defaultAddress?->country_code
+                ?? $defaultAddress->country_code
                 ?? $defaultAddress?->country,
         ];
     }
