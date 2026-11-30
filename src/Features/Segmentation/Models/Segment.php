@@ -18,12 +18,12 @@ use AIArmada\Customers\Features\Segmentation\Queries\SegmentConditionValue;
 use AIArmada\Customers\Models\Customer;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
 use OwenIt\Auditing\Contracts\Auditable;
 
@@ -43,7 +43,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Model|null $owner
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Customer> $customers
+ * @property-read Collection<int, Customer> $customers
  */
 class Segment extends Model implements Auditable
 {
@@ -170,15 +170,17 @@ class Segment extends Model implements Auditable
     }
 
     /**
-     * Get customers matching the segment conditions.
+     * @return LazyCollection<int, covariant Customer>
      */
-    public function getMatchingCustomers(): Collection
+    public function getMatchingCustomers(): LazyCollection
     {
         if (! $this->is_automatic) {
-            return $this->customers;
+            $relation = $this->customers();
+
+            return $relation->lazyById(500, $relation->getRelated()->getQualifiedKeyName(), $relation->getRelated()->getKeyName());
         }
 
-        return $this->matchingCustomersQuery()->get();
+        return $this->matchingCustomersQuery()->lazyById(500);
     }
 
     /**
@@ -200,6 +202,14 @@ class Segment extends Model implements Auditable
      */
     public function matchingCustomerIds(int $chunkSize = 1000): LazyCollection
     {
+        if (! $this->is_automatic) {
+            $relation = $this->customers();
+            $related = $relation->getRelated();
+
+            return $relation->lazyById($chunkSize, $related->getQualifiedKeyName(), $related->getKeyName())
+                ->map(fn (Customer $customer): string => (string) $customer->getKey());
+        }
+
         return $this->matchingCustomersQuery()
             ->select('id')
             ->lazyById($chunkSize)

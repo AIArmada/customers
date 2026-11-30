@@ -458,7 +458,7 @@ Automatic segments can use these conditions:
 | `created_days_ago` | `>=`, `<=`, `>`, `<` | Days since customer creation |
 
 Automatic segments only ever match active customers, through both the query
-path (`Segment::getMatchingCustomers()`, rebuilds) and the in-memory path
+path (`Segment::getMatchingCustomers()` returns a lazy keyset-paginated collection; rebuilds use chunked queries) and the in-memory path
 (`SegmentationService::customerMatchesSegment()`, `evaluateCustomer()`).
 Conditions with a missing field, a missing value, or an unknown field match
 nothing in both paths, and an automatic segment with no conditions matches
