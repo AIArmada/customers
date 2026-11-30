@@ -115,7 +115,7 @@ final readonly class CustomersPaymentSubjectDriver implements PaymentSubjectDriv
         $shippingCountry = $shippingAddress['country_code'] ?? $shippingAddress['country'] ?? null;
 
         return new PaymentCustomerData(
-            email: $this->resolveEmail($context) ?? $this->resolveCustomerEmail($customer),
+            email: $this->resolveEmail($context) ?? $this->resolveCustomerEmail($customer) ?? '',
             name: $customer->full_name,
             phone: $this->cleanString($context->billingData['phone'] ?? null)
                 ?? $this->cleanString($context->shippingData['phone'] ?? null)

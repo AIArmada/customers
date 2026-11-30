@@ -57,7 +57,7 @@ trait HasCustomerSegmentation
      */
     public function tagForSegment(array | string $tags): static
     {
-        $this->attachTags($tags, 'segments');
+        $this->attachTags(is_string($tags) ? [$tags] : $tags, 'segments');
 
         return $this;
     }

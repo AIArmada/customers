@@ -386,7 +386,7 @@ class Customer extends Model implements Auditable, HasMedia
     {
         $media = $this->getFirstMedia('avatar');
 
-        return $media?->getUrl($conversion);
+        return $media?->getUrl($conversion ?? '');
     }
 
     // =========================================================================

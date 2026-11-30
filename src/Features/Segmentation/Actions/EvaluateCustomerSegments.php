@@ -158,7 +158,7 @@ final class EvaluateCustomerSegments
         return match ($field) {
             'accepts_marketing' => $customer->accepts_marketing === $value,
             'status' => $customer->status->value === $value,
-            'created_days_ago' => $customer->created_at !== null && $customer->created_at->lte(CarbonImmutable::now()->subDays($value)),
+            'created_days_ago' => is_int($value) && $customer->created_at !== null && $customer->created_at->lte(CarbonImmutable::now()->subDays($value)),
             default => false,
         };
     }

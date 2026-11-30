@@ -100,6 +100,10 @@ trait SynchronizesCustomerAddresses
 
     private function findMatchingAddress(Customer $customer, AddressData $payload, AddressType $type): ?Address
     {
+        if ($payload->line1 === null || $payload->city === null || $payload->postcode === null) {
+            return null;
+        }
+
         $query = $customer->addresses()
             ->wherePivot('type', $type->value)
             ->whereRaw('LOWER(line1) = ?', [mb_strtolower($payload->line1)])

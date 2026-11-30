@@ -327,7 +327,7 @@ class Segment extends Model implements Auditable
             match ($field) {
                 'accepts_marketing' => $query->where('accepts_marketing', $value),
                 'status' => $query->where('status', $value),
-                'created_days_ago' => $query->where('created_at', '<=', CarbonImmutable::now()->subDays($value)),
+                'created_days_ago' => is_int($value) ? $query->where('created_at', '<=', CarbonImmutable::now()->subDays($value)) : $query->whereRaw('1 = 0'),
                 default => $query->whereRaw('1 = 0'),
             };
         }
