@@ -61,7 +61,6 @@ final class EvaluateCustomerSegments
             }
         }
 
-        // Get current automatic segments
         $currentAutoSegmentIds = $customer->segments()
             ->where('is_automatic', true)
             ->pluck('id')

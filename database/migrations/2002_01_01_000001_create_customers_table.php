@@ -19,7 +19,6 @@ return new class extends Migration
 
             $table->foreignUuid('user_id')->nullable();
 
-            // Loose link to the shared persons identity (see LinkCustomerToPerson)
             $table->uuid('person_id')->nullable();
 
             $table->string('first_name');

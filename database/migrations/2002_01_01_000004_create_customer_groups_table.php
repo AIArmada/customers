@@ -20,7 +20,6 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
 
-            // Spending limit (in cents, null = unlimited)
             $table->unsignedBigInteger('spending_limit')->nullable();
 
             $table->boolean('is_active')->default(true);

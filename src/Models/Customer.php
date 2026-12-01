@@ -298,10 +298,6 @@ class Customer extends Model implements Auditable, HasMedia
         }
     }
 
-    // =========================================================================
-    // RELATIONSHIPS
-    // =========================================================================
-
     /**
      * Get the associated user.
      *
@@ -350,10 +346,6 @@ class Customer extends Model implements Auditable, HasMedia
         return $this->hasMany(app(CustomerNoteRelationModel::class)->note(), 'customer_id')->latest();
     }
 
-    // =========================================================================
-    // MEDIA COLLECTIONS
-    // =========================================================================
-
     /**
      * Register media collections for customer files.
      */
@@ -389,20 +381,12 @@ class Customer extends Model implements Auditable, HasMedia
         return $media?->getUrl($conversion ?? '');
     }
 
-    // =========================================================================
-    // BOOT
-    // =========================================================================
-
     protected static function booted(): void
     {
         static::deleting(function (Customer $customer): void {
             app(CustomerDependentsCleaner::class)->cleanup((string) $customer->getKey());
         });
     }
-
-    // =========================================================================
-    // ACTIVITY LOGGING
-    // =========================================================================
 
     /**
      * Get the attributes to log for activity tracking.

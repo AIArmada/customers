@@ -73,10 +73,6 @@ class CustomerNote extends Model
         return $tables['notes'] ?? $prefix . 'notes';
     }
 
-    // =========================================================================
-    // RELATIONSHIPS
-    // =========================================================================
-
     /**
      * Get the customer this note belongs to.
      *
@@ -103,10 +99,6 @@ class CustomerNote extends Model
         return $this->belongsTo($userModel ?? $fallbackUserModel ?? User::class, 'created_by');
     }
 
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-
     /**
      * Check if this is an internal note.
      */
@@ -122,10 +114,6 @@ class CustomerNote extends Model
     {
         return ! $this->is_internal;
     }
-
-    // =========================================================================
-    // SCOPES
-    // =========================================================================
 
     /**
      * @param  Builder<self>  $query

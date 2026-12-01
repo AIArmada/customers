@@ -22,13 +22,11 @@ return new class extends Migration
             $table->string('slug');
             $table->text('description')->nullable();
 
-            $table->string('type')->default('custom'); // loyalty, behavior, demographic, custom
+            $table->string('type')->default('custom');
 
-            // Automatic segment conditions (JSON rules)
             $table->{$jsonColumnType}('conditions')->nullable();
             $table->boolean('is_automatic')->default(true);
 
-            // Priority for pricing (higher = more important)
             $table->integer('priority')->default(0);
 
             $table->timestampTz('deactivated_at')->nullable();

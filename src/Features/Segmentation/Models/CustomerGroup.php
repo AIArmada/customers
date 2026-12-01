@@ -88,10 +88,6 @@ class CustomerGroup extends Model implements Auditable
         return $tables['groups'] ?? $prefix . 'groups';
     }
 
-    // =========================================================================
-    // RELATIONSHIPS
-    // =========================================================================
-
     /**
      * Get the group members.
      *
@@ -117,10 +113,6 @@ class CustomerGroup extends Model implements Auditable
         return $this->members()->wherePivot('role', 'admin');
     }
 
-    // =========================================================================
-    // MEMBER MANAGEMENT
-    // =========================================================================
-
     /**
      * Check if customer is a member.
      */
@@ -137,28 +129,17 @@ class CustomerGroup extends Model implements Auditable
         return $this->admins()->whereKey($customer->id)->exists();
     }
 
-    // =========================================================================
-    // SPENDING LIMIT
-    // =========================================================================
-
     /**
      * Get the remaining spending limit for this group.
-     * (Would need to integrate with orders package)
      */
     public function getRemainingSpendingLimit(): ?int
     {
         if ($this->spending_limit === null) {
-            return null; // Unlimited
+            return null;
         }
 
-        // This would calculate based on current month spending
-        // For now, return the full limit
         return $this->spending_limit;
     }
-
-    // =========================================================================
-    // SCOPES
-    // =========================================================================
 
     /**
      * @param  Builder<self>  $query
@@ -168,10 +149,6 @@ class CustomerGroup extends Model implements Auditable
     {
         return $query->where('is_active', true);
     }
-
-    // =========================================================================
-    // BOOT
-    // =========================================================================
 
     protected static function booted(): void
     {

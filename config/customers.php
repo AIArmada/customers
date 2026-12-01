@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 return [
 
-    // Database
     'database' => [
         'table_prefix' => 'customer_',
         'json_column_type' => env('CUSTOMERS_JSON_COLUMN_TYPE', 'jsonb'),
@@ -19,7 +18,6 @@ return [
 
     ],
 
-    // Features
     'owner' => [
         'enabled' => env('CUSTOMERS_OWNER_ENABLED'),
         'include_global' => env('CUSTOMERS_OWNER_INCLUDE_GLOBAL'),
@@ -33,7 +31,6 @@ return [
         ],
     ],
 
-    // Integrations
     'integrations' => [
         'user_model' => null, // Fallback: config('auth.providers.users.model')
     ],

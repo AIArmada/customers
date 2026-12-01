@@ -119,10 +119,6 @@ class Segment extends Model implements Auditable
         return $tables['segments'] ?? $prefix . 'segments';
     }
 
-    // =========================================================================
-    // RELATIONSHIPS
-    // =========================================================================
-
     /**
      * Get the customers in this segment.
      *
@@ -140,10 +136,6 @@ class Segment extends Model implements Auditable
             'customer_id'
         )->withTimestamps();
     }
-
-    // =========================================================================
-    // CONDITION ENGINE
-    // =========================================================================
 
     /**
      * Build the query for customers matching the segment conditions.
@@ -216,10 +208,6 @@ class Segment extends Model implements Auditable
             ->map(fn (Customer $customer): string => (string) $customer->getKey());
     }
 
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-
     public function isAutomatic(): bool
     {
         return $this->is_automatic;
@@ -234,10 +222,6 @@ class Segment extends Model implements Auditable
     {
         return $this->deactivated_at === null;
     }
-
-    // =========================================================================
-    // SCOPES
-    // =========================================================================
 
     /**
      * @param  Builder<self>  $query
@@ -283,10 +267,6 @@ class Segment extends Model implements Auditable
     {
         return $query->where('type', $type);
     }
-
-    // =========================================================================
-    // BOOT
-    // =========================================================================
 
     protected static function booted(): void
     {

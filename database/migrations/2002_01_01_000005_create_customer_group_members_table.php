@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignUuid('group_id');
             $table->foreignUuid('customer_id');
 
-            $table->string('role')->default('member'); // admin, member
+            $table->string('role')->default('member');
 
             $table->timestampTz('joined_at')->nullable();
             $table->timestampsTz();
