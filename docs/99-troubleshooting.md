@@ -76,7 +76,7 @@ if (!$matches) {
 
 ```php
 // In multi-tenant mode, customer must belong to current owner
-if (config('customers.features.owner.enabled')) {
+if (\AIArmada\CommerceSupport\Support\OwnerScopeConfigFactory::fromConfig('customers.owner')->enabled) {
     $owner = OwnerContext::resolve();
     
     // Verify customer is accessible

@@ -98,7 +98,7 @@ class Customer extends Model implements Auditable, HasMedia
     use InteractsWithMedia;
     use LogsCommerceActivity;
 
-    protected static string $ownerScopeConfigKey = 'customers.features.owner';
+    protected static string $ownerScopeConfigKey = 'customers.owner';
 
     protected $fillable = [
         'first_name',

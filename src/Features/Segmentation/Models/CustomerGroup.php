@@ -47,7 +47,7 @@ class CustomerGroup extends Model implements Auditable
     use HasUuids;
     use LogsCommerceActivity;
 
-    protected static string $ownerScopeConfigKey = 'customers.features.owner';
+    protected static string $ownerScopeConfigKey = 'customers.owner';
 
     protected $fillable = [
         'name',

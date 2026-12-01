@@ -326,7 +326,7 @@ pivot. Deleting a customer removes its addressable links; shared address rows
 remain reusable by other addressables. Attach addresses through `HasAddresses`; `SetDefaultCustomerAddress` works against these canonical primaries.
 
 `AddressPolicy` fails closed when no owner context is resolved. Global address
-reads require explicit global context or `addressing.features.owner.include_global`,
+reads require explicit global context or `addressing.owner.include_global`,
 and global updates/deletes always require explicit global context.
 
 ## Marketing Preferences

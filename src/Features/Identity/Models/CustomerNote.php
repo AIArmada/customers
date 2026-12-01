@@ -37,7 +37,7 @@ class CustomerNote extends Model
     use HasUuids;
     use LogsCommerceActivity;
 
-    protected static string $ownerScopeConfigKey = 'customers.features.owner';
+    protected static string $ownerScopeConfigKey = 'customers.owner';
 
     protected $fillable = [
         'customer_id',

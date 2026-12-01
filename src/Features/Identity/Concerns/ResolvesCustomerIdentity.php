@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AIArmada\Customers\Features\Identity\Concerns;
 
 use AIArmada\CommerceSupport\Support\OwnerContext;
+use AIArmada\CommerceSupport\Support\OwnerScopeConfigFactory;
 use AIArmada\Customers\Models\Customer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -62,7 +63,7 @@ trait ResolvesCustomerIdentity
 
     private function customerIsInCurrentOwnerScope(Customer $customer): bool
     {
-        if (! (bool) config('customers.features.owner.enabled', false)) {
+        if (! OwnerScopeConfigFactory::fromConfig('customers.owner')->enabled) {
             return true;
         }
 
@@ -76,7 +77,7 @@ trait ResolvesCustomerIdentity
             return true;
         }
 
-        return (bool) config('customers.features.owner.include_global', false) && $customer->isGlobal();
+        return OwnerScopeConfigFactory::fromConfig('customers.owner')->includeGlobal && $customer->isGlobal();
     }
 
     private function findReusableGuestCustomerByEmail(string $email): ?Customer
@@ -99,7 +100,7 @@ trait ResolvesCustomerIdentity
         $normalizedEmail = Customer::normalizeEmail($email) ?? '';
 
         return Customer::query()
-            ->forOwner(includeGlobal: (bool) config('customers.features.owner.include_global', false))
+            ->forOwner(includeGlobal: OwnerScopeConfigFactory::fromConfig('customers.owner')->includeGlobal)
             ->whereHas('contactMethods', function (Builder $contactMethods) use ($normalizedEmail): void {
                 $contactMethods->where('type', 'email')
                     ->where('normalized_value', $normalizedEmail);

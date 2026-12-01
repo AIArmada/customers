@@ -51,15 +51,13 @@ without a backfill.
 
 ### Owner (Multi-Tenancy)
 
-The owner config lives under `customers.features.owner`.
+The owner config lives under `customers.owner`.
 
 ```php
-'features' => [
-    'owner' => [
-        'enabled' => env('CUSTOMERS_OWNER_ENABLED', true),
-        'include_global' => env('CUSTOMERS_OWNER_INCLUDE_GLOBAL', false),
-        'auto_assign_on_create' => env('CUSTOMERS_OWNER_AUTO_ASSIGN', true),
-    ],
+'owner' => [
+    'enabled' => env('CUSTOMERS_OWNER_ENABLED'),
+    'include_global' => env('CUSTOMERS_OWNER_INCLUDE_GLOBAL'),
+    'auto_assign_on_create' => env('CUSTOMERS_OWNER_AUTO_ASSIGN'),
 ],
 ```
 
@@ -115,7 +113,7 @@ CUSTOMERS_SEGMENTS_AUTO_ASSIGN=true
 $autoAssignSegments = config('customers.features.segments.auto_assign'); // true
 
 // Check if owner mode is enabled
-$ownerEnabled = config('customers.features.owner.enabled'); // true
+$ownerEnabled = \AIArmada\CommerceSupport\Support\OwnerScopeConfigFactory::fromConfig('customers.owner')->enabled; // true
 
 // Get table name
 $tableName = config('customers.database.tables.customers'); // 'customers'
@@ -165,8 +163,8 @@ Schema::table('customers', function (Blueprint $table) {
 
 ### Owner Scoping
 
-Keep `features.owner.enabled` at `true` in multi-tenant applications and leave
-`include_global` at `false` for strict isolation (see the canonical `features`
+Keep `owner.enabled` at `true` in multi-tenant applications and leave
+`include_global` at `false` for strict isolation (see the canonical `owner`
 block above). `enabled` turns the shared `OwnerScope` on; `include_global`
 decides whether ownerless rows appear in owner-scoped reads.
 

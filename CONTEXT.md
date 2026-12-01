@@ -41,7 +41,7 @@ keywords:
 ## Decide fast
 - Use when: Customer records, commercial identity linkage, reusable saved addresses, or segmentation.
 - Skip when: Shared person identity (titles/credentials) — see persons; tenant identity — see organizations.
-- Owner/security: Owner-scoped (all models; customers.features.owner, default on).
+- Owner/security: Owner-scoped (all models; customers.owner, default on).
 
 ## Key surfaces
 - Models: `Customer`, `CustomerGroup`, `CustomerNote`, `Features/Segmentation/Models/Segment` (address records come from `addressing.Address`)
