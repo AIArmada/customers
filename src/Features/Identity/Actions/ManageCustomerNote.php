@@ -20,6 +20,10 @@ final readonly class ManageCustomerNote
         return $customer->getConnection()->transaction(function () use ($customer, $attributes, $authorId): CustomerNote {
             $locked = $this->lockCustomer($customer);
             $data = $this->attributes($attributes);
+            if (! array_key_exists('content', $data)) {
+                throw ValidationException::withMessages(['content' => 'Note content must be a non-empty string.']);
+            }
+
             $data['created_by'] = $authorId;
 
             $note = $locked->notes()->make($data);

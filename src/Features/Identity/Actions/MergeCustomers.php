@@ -27,7 +27,7 @@ final class MergeCustomers
 
     public function execute(Customer $target, Customer $source): Customer
     {
-        if (! $target->exists || ! $source->exists || $target->is($source)) {
+        if (! $target->exists || ! $source->exists || $target->is($source) || $target->getConnection() !== $source->getConnection()) {
             throw new InvalidArgumentException('Customers must be distinct persisted records.');
         }
 
@@ -40,11 +40,11 @@ final class MergeCustomers
             OwnerWriteGuard::findOrFailForOwner(Customer::class, $target->getKey());
         }
 
-        $owner = $source->owner ?? $target->owner ?? null;
+        $owner = OwnerContext::fromTypeAndIdOrFail($source->owner_type, $source->owner_id);
 
         return OwnerContext::withOwner($owner, function () use ($source, $target): Customer {
             $source->getConnection()->transaction(function () use ($source, $target): void {
-                $locked = Customer::query()
+                $locked = $source->newQuery()
                     ->whereKey([$source->getKey(), $target->getKey()])
                     ->orderBy('id')
                     ->lockForUpdate()

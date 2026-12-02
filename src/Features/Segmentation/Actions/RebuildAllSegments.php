@@ -63,7 +63,7 @@ final class RebuildAllSegments
 
         foreach ($owners as $row) {
             $tuple = OwnerTupleParser::fromRow($row, new OwnerTupleColumns);
-            $owner = $tuple->toOwnerModel();
+            $owner = $tuple->toOwnerModelOrFail();
 
             $label = $this->ownerLabel($tuple->owner_type, $tuple->owner_id);
 
@@ -80,12 +80,14 @@ final class RebuildAllSegments
     {
         if (Segment::ownerScopeConfig()->enabled) {
             $segment = OwnerWriteGuard::findOrFailForOwner(Segment::class, $segment->getKey());
+        } else {
+            $segment = $segment->newQuery()->whereKey($segment->getKey())->firstOrFail();
         }
 
-        $segmentOwner = OwnerContext::fromTypeAndId($segment->owner_type, $segment->owner_id);
+        $segmentOwner = OwnerTupleParser::fromRow($segment, OwnerTupleColumns::forModelClass(Segment::class))->toOwnerModelOrFail();
 
         return OwnerContext::withOwner($segmentOwner, fn (): int => $segment->getConnection()->transaction(function () use ($segment, $segmentOwner): int {
-            $segment = Segment::query()->whereKey($segment->getKey())->lockForUpdate()->firstOrFail();
+            $segment = $segment->newQuery()->whereKey($segment->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $segment->is_automatic || ! $segment->isActive()) {
                 return $segment->customers()->count();
