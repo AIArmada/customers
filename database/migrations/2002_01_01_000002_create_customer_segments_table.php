@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('customers.database.tables.segments', 'customer_segments'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('customers', 'jsonb');
-
             $table->uuid('id')->primary();
 
             $table->nullableUuidMorphs('owner');
@@ -24,14 +22,14 @@ return new class extends Migration
 
             $table->string('type')->default('custom');
 
-            $table->{$jsonColumnType}('conditions')->nullable();
+            $table->jsonb('conditions')->nullable();
             $table->boolean('is_automatic')->default(true);
 
             $table->integer('priority')->default(0);
 
             $table->timestampTz('deactivated_at')->nullable();
 
-            $table->{$jsonColumnType}('metadata')->nullable();
+            $table->jsonb('metadata')->nullable();
 
             $table->timestampsTz();
 

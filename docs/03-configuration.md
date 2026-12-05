@@ -28,7 +28,7 @@ Configure custom table names:
 
 ### JSON Column Type
 
-The JSON column type is controlled by the `commerce_json_column_type('customers', 'jsonb')` helper, which reads the `COMMERCE_JSON_COLUMN_TYPE` env variable or the database default.
+All database JSON columns use PostgreSQL JSONB.
 
 ## Person linkage
 
@@ -151,7 +151,7 @@ $table->index('type');
 
 ### JSON Column Optimization
 
-For PostgreSQL, `jsonb` is used by default. Add GIN indexes on metadata columns (manual migration):
+For frequently queried metadata, define appropriate GIN indexes in the owning migration:
 
 ```php
 Schema::table('customers', function (Blueprint $table) {

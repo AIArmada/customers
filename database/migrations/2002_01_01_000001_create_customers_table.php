@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('customers.database.tables.customers', 'customers'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('customers', 'jsonb');
-
             $table->uuid('id')->primary();
 
             $table->nullableUuidMorphs('owner');
@@ -38,7 +36,7 @@ return new class extends Migration
             $table->timestampTz('marketing_consented_at')->nullable();
             $table->timestampTz('marketing_revoked_at')->nullable();
 
-            $table->{$jsonColumnType}('metadata')->nullable();
+            $table->jsonb('metadata')->nullable();
 
             $table->timestampsTz();
 

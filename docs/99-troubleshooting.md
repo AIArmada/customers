@@ -93,20 +93,7 @@ if (\AIArmada\CommerceSupport\Support\OwnerScopeConfigFactory::fromConfig('custo
 
 **Problem**: JSON column errors on PostgreSQL
 
-**Solution**: Set correct column type in config:
-
-```php
-// config/customers.php
-'database' => [
-    'json_column_type' => 'jsonb', // For PostgreSQL
-],
-```
-
-Then refresh migrations:
-
-```bash
-php artisan migrate:refresh
-```
+**Solution**: Ensure the schema was created from the current PostgreSQL migrations, which use JSONB.
 
 **Problem**: Unique constraint violations
 

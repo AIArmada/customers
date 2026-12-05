@@ -11,6 +11,7 @@ use AIArmada\Customers\Features\Segmentation\Models\Segment;
 use AIArmada\Customers\Features\Segmentation\Services\SegmentationService;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 /**
  * Artisan command to rebuild automatic customer segments.
@@ -53,7 +54,7 @@ class RebuildSegmentsCommand extends Command
 
     protected function rebuildSingleSegment(SegmentationService $service, string $segmentId, bool $dryRun, ?Model $owner): int
     {
-        $segment = Segment::find($segmentId);
+        $segment = Str::isUuid($segmentId) ? Segment::find($segmentId) : null;
 
         if (! $segment) {
             $this->components->error("Segment with ID '{$segmentId}' not found.");

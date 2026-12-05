@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('customers.database.tables.groups', 'customer_groups'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('customers', 'jsonb');
-
             $table->uuid('id')->primary();
 
             $table->nullableUuidMorphs('owner');
@@ -26,8 +24,8 @@ return new class extends Migration
             $table->boolean('requires_approval')->default(true);
             $table->timestampTz('deactivated_at')->nullable();
 
-            $table->{$jsonColumnType}('settings')->nullable();
-            $table->{$jsonColumnType}('metadata')->nullable();
+            $table->jsonb('settings')->nullable();
+            $table->jsonb('metadata')->nullable();
 
             $table->timestampsTz();
 

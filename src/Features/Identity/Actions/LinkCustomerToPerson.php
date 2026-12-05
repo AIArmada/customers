@@ -7,6 +7,8 @@ namespace AIArmada\Customers\Features\Identity\Actions;
 use AIArmada\CommerceSupport\Support\OwnerWriteGuard;
 use AIArmada\Customers\Models\Customer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 use LogicException;
 use RuntimeException;
@@ -16,6 +18,10 @@ final class LinkCustomerToPerson
     public function executeByKey(Customer $customer, string $personId): Customer
     {
         $personClass = $this->configuredPersonClass();
+        if (! Str::isUuid($personId)) {
+            throw (new ModelNotFoundException)->setModel($personClass, [$personId]);
+        }
+
         $person = $personClass::query()->whereKey($personId)->firstOrFail();
 
         return $this->execute($customer, $person);

@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use AIArmada\CommerceSupport\Support\ConnectionDriver;
 use AIArmada\Customers\Models\Customer;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -15,15 +13,6 @@ return new class extends Migration
     public function up(): void
     {
         $tableName = (string) config('contacting.database.tables.contact_methods', 'contact_methods');
-
-        $driver = ConnectionDriver::name(Schema::getConnection());
-
-        if (! in_array($driver, ['pgsql', 'sqlite'], true)) {
-            throw new RuntimeException(sprintf(
-                'Customer email identity migration cannot run on unsupported database driver [%s].',
-                $driver,
-            ));
-        }
 
         $ownedIndexName = $this->indexPrefix($tableName) . '_customer_email_owner_unique';
         $globalIndexName = $this->indexPrefix($tableName) . '_customer_email_global_unique';

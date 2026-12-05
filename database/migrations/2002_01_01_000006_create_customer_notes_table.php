@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('customers.database.tables.notes', 'customer_notes'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('customers', 'jsonb');
-
             $table->uuid('id')->primary();
 
             $table->nullableUuidMorphs('owner');
@@ -26,7 +24,7 @@ return new class extends Migration
             $table->boolean('is_internal')->default(true);
             $table->boolean('is_pinned')->default(false);
 
-            $table->{$jsonColumnType}('metadata')->nullable();
+            $table->jsonb('metadata')->nullable();
 
             $table->timestampsTz();
 

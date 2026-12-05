@@ -107,9 +107,6 @@ For production environments, consider:
 ```php
 // config/customers.php
 return [
-    'database' => [
-        'json_column_type' => env('CUSTOMERS_JSON_COLUMN_TYPE', env('COMMERCE_JSON_COLUMN_TYPE', 'jsonb')),
-    ],
     'features' => [
         'owner' => [
             'enabled' => true, // Enable multi-tenancy

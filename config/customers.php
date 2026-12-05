@@ -6,7 +6,6 @@ return [
 
     'database' => [
         'table_prefix' => 'customer_',
-        'json_column_type' => env('CUSTOMERS_JSON_COLUMN_TYPE', 'jsonb'),
         'tables' => [
             'customers' => 'customers',
             'segments' => 'customer_segments',
