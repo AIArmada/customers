@@ -16,14 +16,15 @@ use AIArmada\Customers\Features\Segmentation\Actions\TransferSegmentMemberships;
 use AIArmada\Customers\Features\Segmentation\Api\CustomerMembershipCleaner;
 use AIArmada\Customers\Features\Segmentation\Api\CustomerMembershipTransfer;
 use AIArmada\Customers\Features\Segmentation\Queries\SegmentationRelationModelsResolver;
-use AIArmada\Customers\Platform\FeatureModule as FeatureModuleContract;
 use AIArmada\Customers\Runtime\SegmentationRelationModels;
-use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\ServiceProvider;
 
-final class FeatureModule implements FeatureModuleContract
+final class FeatureServiceProvider extends ServiceProvider
 {
-    public function register(Application $app): void
+    public function register(): void
     {
+        $app = $this->app;
+
         $app->bind(SegmentationRelationModels::class, SegmentationRelationModelsResolver::class);
         $app->bind(CustomerMembershipCleaner::class, CleanupCustomerMemberships::class);
         $app->bind(CustomerMembershipTransfer::class, TransferCustomerMemberships::class);
@@ -35,6 +36,4 @@ final class FeatureModule implements FeatureModuleContract
         $app->bind(TransferSegmentMemberships::class);
         $app->bind(DetachDeletedSegmentMemberships::class);
     }
-
-    public function boot(Application $app): void {}
 }

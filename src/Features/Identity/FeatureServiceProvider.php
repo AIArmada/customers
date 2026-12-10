@@ -12,14 +12,15 @@ use AIArmada\Customers\Features\Identity\Actions\SetDefaultCustomerAddress;
 use AIArmada\Customers\Features\Identity\Actions\UpdateCustomerProfile;
 use AIArmada\Customers\Features\Identity\Api\CustomerDependentsCleaner;
 use AIArmada\Customers\Features\Identity\Queries\CustomerNoteRelationModelResolver;
-use AIArmada\Customers\Platform\FeatureModule as FeatureModuleContract;
 use AIArmada\Customers\Runtime\CustomerNoteRelationModel;
-use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\ServiceProvider;
 
-final class FeatureModule implements FeatureModuleContract
+final class FeatureServiceProvider extends ServiceProvider
 {
-    public function register(Application $app): void
+    public function register(): void
     {
+        $app = $this->app;
+
         $app->bind(CustomerNoteRelationModel::class, CustomerNoteRelationModelResolver::class);
         $app->bind(CustomerDependentsCleaner::class, CleanupCustomerDependents::class);
         $app->bind(CreateCustomer::class);
@@ -28,6 +29,4 @@ final class FeatureModule implements FeatureModuleContract
         $app->bind(SetDefaultCustomerAddress::class);
         $app->bind(MergeCustomers::class);
     }
-
-    public function boot(Application $app): void {}
 }
