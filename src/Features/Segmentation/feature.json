@@ -8,6 +8,14 @@
         "table:customer_groups"
     ],
     "exports": [
-        "FeatureServiceProvider.php"
+        "Actions/SaveSegment.php",
+        "FeatureServiceProvider.php",
+        "Models/CustomerGroup.php",
+        "Models/Segment.php",
+        "Actions/SyncManualSegmentMemberships.php",
+        "EntryPoints/Commands/RebuildSegmentsCommand.php",
+        "EntryPoints/Policies/CustomerGroupPolicy.php",
+        "EntryPoints/Policies/SegmentPolicy.php",
+        "Actions/RebuildAllSegments.php"
     ]
 }

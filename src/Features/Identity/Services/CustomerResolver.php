@@ -126,15 +126,6 @@ final class CustomerResolver
                             return null;
                         }
 
-                        if (
-                            $sessionCustomer !== null
-                            && $sessionCustomer->is_guest
-                            && $sessionCustomer->id !== $emailCustomer->id
-                            && $this->customersShareOwnerContext($sessionCustomer, $emailCustomer)
-                        ) {
-                            $this->mergeCustomers($sessionCustomer, $emailCustomer);
-                        }
-
                         $emailCustomer = app(LinkCustomerToUser::class)->execute($emailCustomer, $user);
 
                         $this->updateCustomerProfile->execute($emailCustomer, $billingData, $shippingData, $user);

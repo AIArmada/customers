@@ -6,6 +6,15 @@
         "table:customer_notes"
     ],
     "exports": [
-        "FeatureServiceProvider.php"
+        "Actions/DeleteCustomer.php",
+        "Actions/ManageCustomerNote.php",
+        "Actions/SaveCustomerDetails.php",
+        "Actions/SetDefaultCustomerAddress.php",
+        "EntryPoints/Policies/CustomerNotePolicy.php",
+        "FeatureServiceProvider.php",
+        "Models/CustomerNote.php",
+        "Services/CustomerResolver.php",
+        "Services/CustomersPaymentSubjectDriver.php",
+        "Actions/MergeCustomers.php"
     ]
 }
