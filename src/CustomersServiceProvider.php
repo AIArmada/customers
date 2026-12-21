@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AIArmada\Customers;
 
 use AIArmada\Addressing\Features\AddressLifecycle\Models\Address;
+use AIArmada\CommerceSupport\Authorization\PermissionCatalog;
 use AIArmada\CommerceSupport\Contracts\Payment\PaymentSubjectResolverInterface;
 use AIArmada\Customers\Features\Identity\EntryPoints\Policies\CustomerNotePolicy;
 use AIArmada\Customers\Features\Identity\Models\CustomerNote;
@@ -47,6 +48,13 @@ class CustomersServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        if ($this->app->bound(PermissionCatalog::class)) {
+            $catalog = $this->app->make(PermissionCatalog::class);
+            $catalog->registerModelActions(Customer::class, ['addCredit', 'deductCredit']);
+            $catalog->registerModelActions(CustomerGroup::class, ['manageMembers']);
+            $catalog->registerModelActions(Segment::class, ['rebuild']);
+        }
+
         Gate::policy(Customer::class, CustomerPolicy::class);
         Gate::policy(Segment::class, SegmentPolicy::class);
         Gate::policy(Address::class, AddressPolicy::class);

@@ -4,6 +4,18 @@ title: Usage Guide
 
 # Usage Guide
 
+## Authorization
+
+Policies check canonical permission keys built with `PermissionKey::forModel(<Model>::class, '<action>')`:
+
+- `Customer`: `customer.viewAny`, `customer.view`, `customer.create`, `customer.update`, `customer.delete`, `customer.addCredit`, `customer.deductCredit`
+- `CustomerGroup`: `customer-group.viewAny`, `customer-group.view`, `customer-group.create`, `customer-group.update`, `customer-group.delete`, `customer-group.manageMembers`
+- `CustomerNote`: `customer-note.viewAny`, `customer-note.view`, `customer-note.create`, `customer-note.update`, `customer-note.delete`
+- `Segment`: `segment.viewAny`, `segment.view`, `segment.create`, `segment.update`, `segment.delete`, `segment.rebuild`
+- `Address`: `address.viewAny`, `address.view`, `address.create`, `address.update`, `address.delete`
+
+The extra actions (`customer.addCredit`, `customer.deductCredit`, `customer-group.manageMembers`, `segment.rebuild`) are registered on `PermissionCatalog` by `CustomersServiceProvider::packageBooted()`.
+
 ## Actions
 
 The package provides action classes for common customer workflows:
